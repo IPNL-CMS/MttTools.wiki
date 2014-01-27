@@ -1,9 +1,9 @@
 # Mtt Analysis How-to
 
-## Mtt Pat how-to
-[How-to setup Pat](https://github.com/IPNL-CMS/PatTopProduction)
+## PatTopProduction: recipe to produce PAT tuples
 
-[How-to use and run Pat](https://github.com/IPNL-CMS/PatTopProduction/wiki)
+  * [Setup PatTopProduction](https://github.com/IPNL-CMS/PatTopProduction/wiki/Setup)
+  * [How to use/run PatTopProduction](https://github.com/IPNL-CMS/PatTopProduction/wiki/Usage)
 
 ## Mtt Extractors how-to
 [How-to setup Extractors](https://github.com/IPNL-CMS/MttExtractorAnalysis)
