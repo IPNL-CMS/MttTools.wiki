@@ -13,4 +13,4 @@
 ## MttTools how-to
 
   * [Setup MttTools](https://github.com/IPNL-CMS/MttTools/blob/master/README.md)
-  * [How to use/run MttTools](https://github.com/IPNL-CMS/MttExtractorAnalysis/wiki)
+  * [How to use/run MttTools](https://github.com/IPNL-CMS/MttTools/wiki/MttTools-how-to)
