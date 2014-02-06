@@ -72,6 +72,8 @@ Just adapt the script to run on your own datasets.
 Now you are ready to run the script. Type the following commands:
 
 ```bash
+PreSkim> source ../setup_lyoserv_env.sh
+PreSkim> grid-proxy-init
 PreSkim> make
 PreSkim> ./skimMC.py
 PreSkim> ./skimData.py
@@ -141,10 +143,18 @@ files = [
 ```
 
 where 
-* myHistoOutputFile1.root is the name of your output rootfile. It will be stored in the plots/<aDate>/1-btag/<aCategory>/ and plots/<aDate>/2-btag/<aCategory>/ directories, where 1-btag and 2-btag corresponds to your selection "requiring exactly one b-tagged jet" or "requiring at least 2 b-tagged jets". The script generates automatically the directories <aDate>/. ;
-* skims/data/mySkimOutputFile1.root the skims created in step 2 you have just linked ;
-* "type" is an option to specify if your dataset is a semi-muonic or a semi-electronic channel ;
+* myHistoOutputFile1.root is the name of your output rootfile. It will be stored in the plots/<aDate>/1-btag/<aCategory>/ and plots/<aDate>/2-btag/<aCategory>/ directories, where 1-btag and 2-btag corresponds to your selection "requiring exactly one b-tagged jet" or "requiring at least 2 b-tagged jets". The script generates automatically the directories <aDate>/ and aCategory stands for semimu or semie ;
+* skims/%s/mySkimOutputFile1.root the skims created in step 2 you have just linked. Note that here, you don't have to specify the type (semimu or semie): %s stands for it and the script replaces it by corresponding types automatically.
 
 ### Run the script
+
+Now you are ready to run the script. Type the following commands:
+
+```bash
+Extractor2Histo> source ../setup_lyoserv_env.sh
+Extractor2Histo> make
+Extractor2Histo> ./extractDataFromSkim.py
+Extractor2Histo> ./extractMCFromSkim.py
+```
 
 
