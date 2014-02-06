@@ -1,4 +1,4 @@
-# Presentation
+#Presentation
 
 ```bash
 MttToold> cd PreSkim
@@ -6,9 +6,9 @@ MttToold> cd PreSkim
 
 These tools correspond to the Mtt analysis itself. Here, we select the events of interest ; we search for the best fit for the PDF of the signal ; we fit the background distribution. This is done for the nominal datasets and the datasets used for the systematics.
 
-# Step1: PreSkim
+#Step1: PreSkim
 
-  ## Presentation
+## Presentation
 
 At this step, we do a preselection on the events, that is:
   * we only keep events that passed our selections in Extractor (`isSel == 1`);
@@ -19,7 +19,7 @@ At this step, we do a preselection on the events, that is:
 The script containing this preselection and all the histogramms at generator level is `preSkim.cpp`. It is the script you have to edit if you want to change the preselection or add a generator-level histogram.
 
 
-  ## How to use it
+## How to use it
 
 The script `preSkim.cpp` takes as inputs the list of the Extractuples (`.list` file) and returns a `.root` output file. You have to put the list of the Extractuples you want to run on in the configuration files: `skimMC.py` for MC and `skimData.py` for data.
 
@@ -33,7 +33,8 @@ lists> cd ../
 ```
 Now, edit the `skimMC.py` and `skimData.py` scripts and complete them with the correct informations as explained below.
 
-  ### For data
+### For data
+
 The script is built like that: 
 
 ```json
@@ -43,9 +44,33 @@ files = [
 ]
 ```
 where 
-* myOutputFile1.root is the name of your output rootfile, called a skim. It will be stored in the skims/<aDate>/<aCategory> directory (the script generates automatically the directories "<aDate>" and "<aCategory>") ;
-* "type" is an option to specify if your dataset is a semi-muonic or semi-electronic channel ;
+* myOutputFile1.root is the name of your output rootfile, called a skim. It will be stored in the skims/<aDate>/<aCategory> directory (the script generates automatically the directories "<aDate>" and "<aCategory>" where aDate is the date when you create your directory and aCategory can be data, semimu or semie) ;
+* lists/myDataset1.list the lists of the Extractuples you have just linked ;
+* "type" is an option to specify if your dataset is a semi-muonic or a semi-electronic channel ;
 
+Just adapt the script to run on your own datasets.
+
+
+### For MC
+
+The script is built like that: 
+
+```json
+files = [
+    ["myOutputFile1.root", "lists/myDataset1_%s.list"],
+    ["myOutputFile2.root", "lists/myDataset2_%s.list"]
+]
+```
+where 
+* myOutputFile1.root is the name of your output rootfile, called a skim. It will be stored in the skims/<aDate>/<aCategory> directory (the script generates automatically the directories "<aDate>" and "<aCategory>" where aDate is the date when you create your directory and aCategory can be data, semimu or semie) ;
+* lists/myDataset1.list the lists of the Extractuples you have just linked. Note that here, you don't have to specify the type (semimu or semie): %s stands for it (don't forget to remove "semie" or "semimu" from your lists name and replace it by "%s") and the script replaces it by corresponding types.
+
+Just adapt the script to run on your own datasets.
+
+
+### Run the script
+
+Now you are ready to run the script. Type the following commands:
 
 ```bash
 PreSkim> make
