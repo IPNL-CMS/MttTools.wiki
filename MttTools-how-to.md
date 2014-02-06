@@ -194,9 +194,12 @@ inputs> cd ../
 ```
 
 The `.yml` files are configurations files for `plotIt`. They are all built following 3 blocs:
+
 1. **configuration**: Specify here the size of your plots, the title, the total luminosity (if it is always the same in your different datasets) and its error etc. ...
+
 2. **files**: Precise here the name of the root files you want to run on. The name is given from the path specify in "root" in the configuration bloc. The files can be of 3 types that you have to specify: mc, signal or data. If the file is mc type, you have to precize the cross-section and the number of generated events in order to normalize the MC plots to the data ones.
-3. **plots**: Specify here the histograms plots you want to draw. They will be saved in the `plots/<aDate>`, classified into `1-btag`3. **plots**: Specify here the histograms plots you want to draw. 
+
+3. **plots**: Specify here the histograms plots you want to draw. 
 
 The command to run the script is:
 
