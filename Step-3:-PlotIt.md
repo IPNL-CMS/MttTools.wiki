@@ -1,6 +1,4 @@
-# Step 3: PlotIt
-
-## Presentation
+# Presentation
 
 ```bash
 Extractor2Histo> cd ../
@@ -8,7 +6,7 @@ Extractor2Histo> cd ../
 
 At this step, you make plots of the histograms created in step 2. Note that `plotIt` is a standalone sub-repository that can works independently of the Mtt tools. `plotIt_mtt` is a repository using `plotIt` adapted to Mtt tools. 
 
-## How to use it
+# How to use it
 
 To be able to use `plotIt_mtt`, you first have to compile `plotIt` repository.
 
