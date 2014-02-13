@@ -398,3 +398,15 @@ For example, to fit a Z' with a mass of 750 GeV, with one b-tagged jets and the 
 ```
 ./fritSignal -m 750 --b-tag 1 -i ../Extractor2Dataset/MTT_Zprime_750_Narrow_2012_08Nov_merged.root
 ```
+
+You have to redo this operation for each mass point and for each b-tagged jets number (1 and 2). Fortunately, a script is doing it automatically for you:
+
+To run it on narrow signal datasets:
+```bash
+Fit> /fritSignalForAllMassesNarrow.py
+```
+
+To run it on large signal datasets:
+```bash
+Fit> /fritSignalForAllMassesNarrow.py
+```
