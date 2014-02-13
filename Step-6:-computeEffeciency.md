@@ -2,7 +2,7 @@
 
 The aim of this step is to compute the selection efficiency on your signal. 
 
-The script that fills this role is `computeEfficiencies.cc`. It is feed by `JSON` generating in the [previous step](https://github.com/IPNL-CMS/MttTools/wiki/Step-5:-FritSignal) and containing the number of signal events and its error resulting from the signal fit. To put it in a nutshell, the selection efficiency is equal to n_sel / n_gen where:
+The script that fills this role is `computeEfficiencies.cc`. To put it in a nutshell, the selection efficiency is equal to n_sel / n_gen where:
 * n_sel is the number of selected events retrieved from the `JSON` file generating in the [previous step](https://github.com/IPNL-CMS/MttTools/wiki/Step-5:-FritSignal) (it contains the number of signal events and its error resulting from the signal fit) ;
 * n_gen is the number of generated events retrieved from the `data/<analysisType>_gen.json` file (<analysisTpe> stands for zprime or higgs).
 
