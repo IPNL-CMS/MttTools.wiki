@@ -1,6 +1,4 @@
-#Step1: PreSkim
-
-## Presentation
+# Presentation
 
 ```bash
 MttTools> cd PreSkim
@@ -14,7 +12,7 @@ At this step, we do a preselection on the events, that is:
 
 The script containing this preselection and all the histogramms at generator level is `preSkim.cpp`. It is the script you have to edit if you want to change the preselection or add a generator-level histogram. The python files correspond to the configuration files which have to be tuned to run on your own datasets.
 
-## How to use it
+# How to use it
 
 The script `preSkim.cpp` takes as inputs the list of the Extractuples (`.list` file) and returns a `.root` output file. You have to put the list of the Extractuples you want to run on in the configuration files: `skimMC.py` for MC and `skimData.py` for data.
 
@@ -28,7 +26,7 @@ lists> cd ../
 ```
 Now, edit the `skimMC.py` and `skimData.py` scripts and complete them with the correct informations as explained below.
 
-### For data
+## For data
 
 The script is built like that: 
 
@@ -46,7 +44,7 @@ where
 Just adapt the script to run on your own datasets.
 
 
-### For MC
+## For MC
 
 The script is built like that: 
 
@@ -63,7 +61,7 @@ where
 Just adapt the script to run on your own datasets.
 
 
-### Run the script
+## Run the script
 
 Now you are ready to run the script. Type the following commands:
 
