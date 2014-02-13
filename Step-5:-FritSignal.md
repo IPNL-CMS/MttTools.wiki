@@ -165,10 +165,13 @@ You have to redo this operation for each mass point and for each b-tagged jets n
 
 To run it on narrow signal datasets:
 ```bash
-Fit> /fritSignalForAllMassesNarrow.py
+Fit> ./fritSignalForAllMassesNarrow.py
 ```
 
 To run it on large signal datasets:
 ```bash
-Fit> /fritSignalForAllMassesNarrow.py
+Fit> ./fritSignalForAllMassesNarrow.py
 ```
+
+
+**Warning**: Don't work on large and narrow resonances at the same time! Indeed, the `fritSignal` script overwrite automatically the `frit_efficiencies.json` file, which is then used in step 6. So be carefull.
