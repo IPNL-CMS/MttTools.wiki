@@ -233,3 +233,33 @@ The script that fills this role is `Extractor2Dataset.cpp`. You can feed the scr
 ## How to use it
 
 Follow the instructions given in step 2 for `Extractor2Histo`.
+
+# Step 5: FritSignal
+
+## Presentation
+
+```bash
+Extractor2Dataset> cd ../Fit
+```
+
+The aim of this step is to fit the signal and extract the corresponding Probability Density Function (PDF) from the datasets generated in the previous step. 
+
+The script that fills this role is `fritSignal.cc`. Your PDF are defined as objects of SignalFunctions and BackgroundFunctions classes (see `SignalFunctions.h` and `BackgroundFunctions.h`) which are heritated from BaseFunction abstract mother class (`BaseFunction.h`). These daughter classes construct PDF from the functions defined in RooFit, as RooKeysPdf for example. 
+
+In the main script, `fritSignal.cc`, you create a signal PDF for each category of your analysis, i. e. if you are in the muon or electron channel. This is realized by the `getCategoriesPdf` function implemented in ``Functions.h.
+
+**Note**: Usually, in the code, we will use these definitions:
+* **category** refers to the lepton channel (i. e. electron or muon) ;
+* **type** refers to "signal" or "background".
+
+Finally, once your PDF are chosen for each category, the signal is fitted for the different category (using RooSimultaneous PDF).
+
+Your work and results are saved in different way and will be used in the next steps:
+
+* The number of found signal events, its error and the chi2 of the fit are stored in frit_efficiencies.json for each mass point, category and b-tag selection ;
+* The PDF and fit results are saved in a RooWorkSpace in `/frit/<prefixe>_workspace.root``;
+* Plots of the fit and the data are drawn and saved in `frit` directory.
+
+## How to use it
+
+
