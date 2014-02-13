@@ -14,3 +14,5 @@ These tools correspond to the Mtt analysis itself. Here, we select the events of
 
 [Step 5: FritSignal](https://github.com/IPNL-CMS/MttTools/wiki/Step-5:-FritSignal)
 
+[Step G: computeEfficiencies](https://github.com/IPNL-CMS/MttTools/wiki/Step-6:-computeEffeciencies)
+
