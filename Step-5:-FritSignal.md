@@ -1,6 +1,4 @@
-# Step 5: FritSignal
-
-## Presentation
+# Presentation
 
 ```bash
 Extractor2Dataset> cd ../Fit
@@ -24,9 +22,9 @@ Your work and results are saved in different ways and will be used in the next s
 * The PDF and fit results are saved in a RooWorkSpace in `/frit/<prefixe>_workspace.root``;
 * Plots of the fit and the data are drawn and saved in `frit` directory.
 
-## How to use it
+# How to use it
 
-### Start a new analysis
+## Start a new analysis
 
 You will run the script on the datasets you produced in the previous step. The first thing you have to do is to create a symbolic link to these datasets (this will remove the date from the name of the directory and you will be able to use directly `fritSignalForAllMasses*.py` later):
 
@@ -52,7 +50,7 @@ To switch from an analysis to an other one, use `setCurrentAnalysis.py` and foll
 Fit> ./setCurrentAnalysis.py
 ```
 
-### Use the script
+## Use the script
 
 The configuration is read from the `fit_configuration/frit_pdf.json` by default, and this is how this file is construct:
 
