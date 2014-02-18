@@ -10,4 +10,10 @@ The script that fills this role is `Extractor2Dataset.cpp`. You can feed the scr
 
 # How to use it
 
-Follow the instructions given in [step 2](https://github.com/IPNL-CMS/MttTools/wiki/Step-2:-Extractor2Histo) for `Extractor2Histo`.
+First merge the Z' signal skims 2 by 2 (the nominal one and the extended one) for each mass and each width, for example:
+```bash
+Extractor2Dataset> cd ../PreSkim/skims/<aDate>/semimu/
+semimu> hadd Signal_ZPrimeToTTJets_M1500GeV_W15GeV_merged_skims_nominal.root Signal_ZPrimeToTTJets_M1500GeV_W15GeV_ext_skims_nominal.root Signal_ZPrimeToTTJets_M1500GeV_W15GeV_skims_nominal.root
+```
+
+Then, follow the instructions given in [step 2](https://github.com/IPNL-CMS/MttTools/wiki/Step-2:-Extractor2Histo) for `Extractor2Histo`.
