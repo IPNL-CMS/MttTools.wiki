@@ -66,7 +66,7 @@ You have to redo this operation for each mass point and for each b-tagged jets n
 
 To run it on narrow signal datasets:
 ```bash
-Fit> ./computeZprimeNaEfrrowficiencyForAllMasses.py
+Fit> ./computeZprimeNarrowEfficiencyForAllMasses.py
 ```
 
 To run it on large signal datasets:
