@@ -66,12 +66,12 @@ You have to redo this operation for each mass point and for each b-tagged jets n
 
 To run it on narrow signal datasets:
 ```bash
-Fit> ./computeEfficienciesForAllMassesNarrow.py
+Fit> ./computeZprimeNaEfrrowficiencyForAllMasses.py
 ```
 
 To run it on large signal datasets:
 ```bash
-Fit> ./computeEfficienciesForAllMassesNarrow.py
+Fit> ./computeZprimeLargeEfficiencyForAllMasses.py
 ```
 
 This generates `efficiencies.json` file containng the signal and trigger efficiencies and their associated error, for each mass point and each b-tagged jets number, for a given analysis UUID. It is built as follow:
