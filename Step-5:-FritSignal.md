@@ -163,6 +163,10 @@ For example, to fit a Z' with a mass of 750 GeV, with one b-tagged jets and the 
 
 You have to redo this operation for each mass point and for each b-tagged jets number (1 and 2). Fortunately, a script is doing it automatically for you:
 
+```bash
+Fit> make
+```
+
 To run it on narrow signal datasets:
 ```bash
 Fit> ./fritSignalForAllMassesNarrow.py
