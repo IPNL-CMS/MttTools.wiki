@@ -63,6 +63,92 @@ where
 * myHistoOutputFile1.root is the name of your output rootfile. It will be stored in the plots/<aDate>/1-btag/<aCategory>/ and plots/<aDate>/2-btag/<aCategory>/ directories, where 1-btag and 2-btag corresponds to your selection "requiring exactly one b-tagged jet" or "requiring at least 2 b-tagged jets". The script generates automatically the directories <aDate>/ and aCategory stands for semimu or semie ;
 * skims/%s/mySkimOutputFile1.root the skims created in step 1 you have just linked. Note that here, you don't have to specify the type (semimu or semie): %s stands for it and the script replaces it by corresponding types automatically.
 
+This is the usage for extractorToHisto script:
+
+```
+./extractorToHisto  {--input-list <string>|-i <string>} {--data|--mc}
+                       {--semimu|--semie} [--weight <double>] [-n <int>]
+                       [--pdf-syst <string>] [--pileup-syst <string>]
+                       [--trigger-syst <string>] [--jec-syst <string>]
+                       [--pileup <string>] [--mva] [--skim] --b-tag <int>
+                       -o <string> [--] [--version] [-h]
+
+
+Where: 
+
+   --input-list <string>
+     (OR required)  A text file containing a list of input files
+         -- OR --
+   -i <string>,  --input-file <string>
+     (OR required)  The input file
+
+
+   --data
+     (OR required)  Is this data?
+         -- OR --
+   --mc
+     (OR required)  Is this mc?
+
+
+   --semimu
+     (OR required)  Is this semi-mu channel?
+         -- OR --
+   --semie
+     (OR required)  Is this semi-e channel?
+
+
+   --weight <double>
+     MC generator weight
+
+   -n <int>,  -- <int>
+     Maximal number of entries to process
+
+   --pdf-syst <string>
+     PDF systematic to compute
+
+   --pileup-syst <string>
+     PU profile to use for pileup reweigthing
+
+   --trigger-syst <string>
+     Computing trigger weight systematic
+
+   --jec-syst <string>
+     Computing trigger weight for this JEC up / down
+
+   --pileup <string>
+     PU profile used for MC production
+
+   --mva
+     Use MVA instead of chi2
+
+   --skim
+     Run over a skimmed file
+
+   --b-tag <int>
+     (required)  Number of b-tagged jet to require
+
+   -o <string>,  --output-file <string>
+     (required)  output file
+
+   --,  --ignore_rest
+     Ignores the rest of the labeled arguments following this flag.
+
+   --version
+     Displays version information and exits.
+
+   -h,  --help
+     Displays usage information and exits.
+
+
+   Convert extractor tuples to histograms
+
+```
+
+For example, if you want to run on a specific data skim, type this command:
+```bash
+Extractor2Histo> ./extractorToHisto -i skims/data/MTT_SingleMu_Run2012D-TOPMuPlusJets-prompt.root --data --semimu -o test_outuput.root
+```
+
 ## Run the script
 
 Now you are ready to run the script. Type the following commands:
