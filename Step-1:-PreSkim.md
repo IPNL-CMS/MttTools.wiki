@@ -24,7 +24,8 @@ PreSkim> cd lists
 lists> ln -s /<path>/MyListsFolder1/*.list .
 lists> cd ../
 ```
-Now, edit the `skimMC.py` and `skimData.py` scripts and complete them with the correct informations as explained below.
+
+Now, edit the `skimMC.py` and `skimData.py` scripts which will run automatically the preSkim script and complete them with the correct informations as explained below.
 
 ## For data
 
@@ -59,6 +60,76 @@ where
 * lists/myDataset1.list the lists of the Extractuples you have just linked. Note that here, you don't have to specify the type (semimu or semie): %s stands for it (don't forget to remove "semie" or "semimu" from your lists name and replace it by "%s") and the script replaces it by corresponding types.
 
 Just adapt the script to run on your own datasets.
+
+This is the usage of preSkim script:
+
+```
+USAGE: 
+
+   ./preSkim  {--input-list <string>|-i <string>} {--data|--mc} {--semimu
+              |--semie} [--weight <double>] [-n <int>] [--pdf-syst
+              <string>] [--pileup-syst <string>] [--pileup <string>] -o
+              <string> [--] [--version] [-h]
+
+
+Where: 
+
+   --input-list <string>
+     (OR required)  A text file containing a list of input files
+         -- OR --
+   -i <string>,  --input-file <string>
+     (OR required)  The input file
+
+
+   --data
+     (OR required)  Is this data?
+         -- OR --
+   --mc
+     (OR required)  Is this mc?
+
+
+   --semimu
+     (OR required)  Is this semi-mu channel?
+         -- OR --
+   --semie
+     (OR required)  Is this semi-e channel?
+
+
+   --weight <double>
+     MC generator weight
+
+   -n <int>,  -- <int>
+     Maximal number of entries to process
+
+   --pdf-syst <string>
+     PDF systematic to compute
+
+   --pileup-syst <string>
+     PU profile to use for pileup reweigthing
+
+   --pileup <string>
+     PU profile used for MC production
+
+   -o <string>,  --output-file <string>
+     (required)  output file
+
+   --,  --ignore_rest
+     Ignores the rest of the labeled arguments following this flag.
+
+   --version
+     Displays version information and exits.
+
+   -h,  --help
+     Displays usage information and exits.
+
+
+   Skim extractor tuples with basic selection
+```
+
+For example, if you want to run on a specific data file, type this command:
+```bash
+PreSkim> ./preSkim -i rfio:///dpm/in2p3.fr/home/cms/data/store/user/sbrochet/Extracted_step2/data/02Mar/SingleMu_Run2012D-TOPMuPlusJets-PromptSkim/extracted_28_1_v1d.root --data --semimu -o test.root
+```
 
 
 ## Run the script
