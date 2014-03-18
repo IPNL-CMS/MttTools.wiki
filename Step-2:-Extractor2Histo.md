@@ -146,7 +146,7 @@ Where:
 
 For example, if you want to run on a specific data skim, type this command:
 ```bash
-Extractor2Histo> ./extractorToHisto -i skims/data/MTT_SingleMu_Run2012D-TOPMuPlusJets-prompt.root --data --semimu -o test_outuput.root
+Extractor2Histo> ./extractorToHisto -i skims/data/MTT_SingleMu_Run2012D-TOPMuPlusJets-prompt.root --data --semimu -o test_outuput.root --skim --b-tag 2
 ```
 
 ## Run the script
