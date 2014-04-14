@@ -1,6 +1,3 @@
-MttCombine
-==========
-
 ## Area setup
 
 ```bash
