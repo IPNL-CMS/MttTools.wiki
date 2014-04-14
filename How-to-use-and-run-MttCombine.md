@@ -99,8 +99,14 @@ Then copy the bash code lines below *Bash code for systematics datacards* of the
 Finally:
 ```bash
 datacards> ./generateSystematicsWorkspaces.sh
+```
+
+Combine all the datacards *datacar_mass_1(2)btag.txt* you have just created:
+```bash
+datacards> ./combineAllDatacards.sh
 datacards> cd ..
 ```
+
 
 ### Step 2.1 - compute RooKeys systematics
 
