@@ -111,6 +111,8 @@ MttCombine> cd systematics/rookeys
 rookeys> mkdir workspaces
 rookeys> cd workspaces
 workspaces> ln -s <path>/MttTools/Fit/analysis/<analysisId>/keyspdf_systematics_*_*_btag_pdf.root
+workspaces> cd ../
+rookeys> ./computeKeysPdSyst.sh
 ```
 
 (This last command supposes that you have previously run *generateKeysPdfWorkspaces.cc* with the script *generateKeysPdfWorkspacesForAllMassesNarrow.py* in *MttTools/Fit*.)
