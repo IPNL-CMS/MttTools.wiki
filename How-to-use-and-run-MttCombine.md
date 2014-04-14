@@ -118,7 +118,7 @@ rookeys> mkdir workspaces
 rookeys> cd workspaces
 workspaces> mv <path>/MttTools/Fit/analysis/<analysisId>/combine/* .
 workspaces> cd ../
-rookeys> ./computeKeysPdSyst.sh
+rookeys> ./computeKeysPdfSystForAllMasses.py
 ```
 
 (This last command supposes that you have previously run *generateKeysPdfWorkspaces.cc* with the script *generateKeysPdfWorkspacesForAllMassesNarrow.py* in *MttTools/Fit*.)
@@ -126,7 +126,6 @@ rookeys> ./computeKeysPdSyst.sh
 In order to have the values of the systematic uncertainty, just execute *getSignalSystForAllMasses.sh*.
 
 ```bash
-workspaces> cd ../
 rookeys> ./getSignalSystForAllMasses.sh
 ```
 
