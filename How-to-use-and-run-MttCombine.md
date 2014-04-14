@@ -13,7 +13,7 @@ You need to copy the workspaces created by *fitMtt* inside the *workspaces* fold
 
 ```bash
 CMSSW_6_1_1/src/MttCombine> cd workspaces
-workspaces> ln -s <path>/MttTools/Fit/*workspace.root
+workspaces> mv <path>/MttTools/Fit/*workspace.root .
 ```
 
 If needed (for all resonance masses):
@@ -116,7 +116,7 @@ Go to the folder *systematics/rookeys*. You need to copy all the workspaces gene
 MttCombine> cd systematics/rookeys
 rookeys> mkdir workspaces
 rookeys> cd workspaces
-workspaces> ln -s <path>/MttTools/Fit/analysis/<analysisId>/keyspdf_systematics_*_*_btag_pdf.root
+workspaces> mv <path>/MttTools/Fit/analysis/<analysisId>/combine/* .
 workspaces> cd ../
 rookeys> ./computeKeysPdSyst.sh
 ```
