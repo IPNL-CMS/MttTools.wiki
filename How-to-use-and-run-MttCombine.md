@@ -101,9 +101,10 @@ Finally:
 datacards> ./generateSystematicsWorkspaces.sh
 ```
 
-Combine all the datacards *datacar_mass_1(2)btag.txt* you have just created:
+Combine all the datacards *datacar_mass_1(2)btag.txt* you have just created and convert them to workspaces:
 ```bash
 datacards> ./combineAllDatacards.sh
+datacards> ./generateWorkspaces.sh
 datacards> cd ..
 ```
 
@@ -137,4 +138,55 @@ rookeys> ./editSignalSystForAllMasses.sh
 
 #### Step 2.2 - compute other systematics
 
-This time, got to the folder *systematics/other*. Just execute *editSystematics.sh* to compute the systematic errors and automatically edit the datacards. Alternatively, you can run *computeSystematics.sh* to just compute the errors (ie, not editing the datacards)
+This time, go to the folder *systematics/other* and create a link to the *workspaces_for_combined* directory. 
+
+```bash
+rookeys> cd ../other
+other> ln -s ../../workspaces_for_combined .
+```
+First test if the systematic errors computation is right by running *computeSystematics.sh* (it just computes the errors and doesn't edit the datacards).
+If everything is right, just execute *editSystematics.sh* to compute the systematic errors and automatically edit the datacards. 
+
+**Warning!**
+DO NOT execute *editSystematics.sh* before testing *computeSystematics.sh*. If the computation is wrong, it will dammage your datacards and you will have to rerun everything from the beginning.
+
+Once the datacards are edited, go back to the *datacards* directory and recombined them:
+```bash
+other> cd ../../datacards
+datacards> ./combineAllDatacards.sh
+datacards> ./generateWorkspaces.sh
+```
+
+You are now ready to compute the observed and expected limits.
+
+### Step 3.1 - compute the observed limits
+
+Go to the folder *observed_limits* and create a link to the final *workspaces_for_combined* directory (updated in the previous,step).
+
+```bash
+datacards> cd ../observed_limits
+observed_limits> ln -s ../workspaces_for_combined .
+```
+
+First, test quickly that the minimization from combine tool converges. To do this, execute the command listed in *launchObservedLimits_default.list*.
+
+Example:
+```
+combine -H ProfileLikelihood -M MarkovChainMC -i 400000 --tries 100 -b 1500 -m 500 -s -1 -n Observed workspaces_for_combined/workspace_combined_500_1+2btag.root -v2
+```
+
+If the minimization did not converge, you will have to restrict by hand the range of signal strengths to consider, using the *--rMax* option of *combine*. The value of rMax is given by the limit (the left number you see on your screen when running combine) multiplied by 5. For example, if the previous command displays 10 as the limit, the rMax value you have to put by hand if 50:
+```
+combine **--rMax 50** -M MarkovChainMC -i 400000 --tries 100 -b 1500 -m 500 -s -1 -n Observed workspaces_for_combined/workspace_combined_500_1+2btag.root -v2
+```
+
+Copy the *launchObservedLimits_default.list* file and edit it to do this restriction:
+```bash
+observed_limits> cp launchObservedLimits_default.list launchObservedLimits.list
+```
+
+Then you can lanch the observed limit computation:
+```bash
+observed_limits> parallel -u -a launchObservedLimits.list -j 8
+```
+
