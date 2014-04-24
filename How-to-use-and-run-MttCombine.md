@@ -175,7 +175,7 @@ Example:
 combine -H ProfileLikelihood -M MarkovChainMC -i 400000 --tries 100 -b 1500 -m 500 -s -1 -n Observed workspaces_for_combined/workspace_combined_500_1+2btag.root -v2
 ```
 
-If the minimization did not converge, you will have to restrict by hand the range of signal strengths to consider, using the *--rMax* option of *combine*. The value of rMax is given by the limit (the left number you see on your screen when running combine) multiplied by 5. For example, if the previous command displays 10 as the limit, the rMax value you have to put by hand if 50:
+If the minimization did not converge, you will have to restrict by hand the range of signal strengths to consider, using the *--rMax* option of *combine*. The value of rMax is given by the limit (the left number you see on your screen when running combine) multiplied by 5. Indeed,  for Bayesian limits with MCMC, rMax a rule of thumb is that rMax should be 3-5 times the limit (a too small value of rMax will bias your limit towards low values, since you are restricting the integration range, while a too large value will bias you to higher limits): see [Combine Twiki](https://twiki.cern.ch/twiki/bin/viewauth/CMS/SWGuideHiggsAnalysisCombinedLimit#Computing_limits_with_the_asympt). For example, if the previous command displays 10 as the limit, the rMax value you have to put by hand if 50:
 ```
 combine --rMax 50 -M MarkovChainMC -i 400000 --tries 100 -b 1500 -m 500 -s -1 -n Observed workspaces_for_combined/workspace_combined_500_1+2btag.root -v2
 ```
