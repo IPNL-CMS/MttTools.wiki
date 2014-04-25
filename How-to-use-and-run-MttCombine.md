@@ -157,6 +157,11 @@ datacards> ./combineAllDatacards.sh
 datacards> ./generateWorkspaces.sh
 ```
 
+To compute the nominal signal strength r:
+```bash
+datacards> combine -M MaxLikelihoodFit -m 750 --rMin -10 datacard_750_1+2btag.txt
+```
+
 You are now ready to compute the observed and expected limits.
 
 ### Step 3.1 - compute the observed limits
