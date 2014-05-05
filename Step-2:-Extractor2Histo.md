@@ -158,4 +158,5 @@ Extractor2Histo> source ../setup_lyoserv_env.sh
 Extractor2Histo> make
 Extractor2Histo> ./extractDataFromSkim.py
 Extractor2Histo> ./extractMCFromSkim.py
+Extractor2Histo> ./extractMCSystematicsFromSkim.py
 ```
