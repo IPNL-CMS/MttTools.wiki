@@ -170,11 +170,13 @@ Fit> make
 To run it on narrow signal datasets:
 ```bash
 Fit> ./fritSignalForAllMassesNarrow.py
+Fit> ./fritSignalForAllMassesNarrowSyst.py
 ```
 
 To run it on large signal datasets:
 ```bash
 Fit> ./fritSignalForAllMassesLarge.py
+Fit> ./fritSignalForAllMassesLargeSyst.py
 ```
 
 
