@@ -15,3 +15,5 @@ git clone https://github.com/IPNL-CMS/MttCombine.git
 
 scram b -j8
 ```
+
+Note: You have to compile it on a slc5 machine.
