@@ -197,3 +197,10 @@ Then you can lanch the observed limit computation:
 observed_limits> parallel -u -a launchObservedLimits.list -j 8
 ```
 
+### Step 3.2 - compute expected limits
+
+```bash
+observed_limits> cd ../expected_limits
+expected_limits> ./createCrab.sh
+expected_limits> for i in *.cfg; do crab -create -cfg $i; crab -submit 1-500 -c ${i%.cfg}; crab -submit 501-800 -c ${i%.cfg}; done
+```
