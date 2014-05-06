@@ -93,11 +93,13 @@ For the moment, the systematics uncertainties are wrong: correct values are comp
 
 ```bash
 datacards> ./generateSystematicsDatacards.sh
+datacards> cd Systematics
 ```
 Then copy the bash code lines below *Bash code for systematics datacards* of the *fitMtt* output.
 
 Finally:
 ```bash
+Systematics> cd ../
 datacards> ./generateSystematicsWorkspaces.sh
 ```
 
