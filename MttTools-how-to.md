@@ -17,3 +17,6 @@ These tools correspond to the Mtt analysis itself. Here, we select the events of
 [Step 6: computeEfficiencies](https://github.com/IPNL-CMS/MttTools/wiki/Step-6:-computeEffeciencies)
 
 [Step 7: FitMtt](https://github.com/IPNL-CMS/MttTools/wiki/Step-7:-FitMtt)
+
+[Step 8: Generate RooKeys PDF workspaces](https://github.com/IPNL-CMS/MttTools/wiki/Step-8:-Generate-RooKeys-PDF-workspaces)
+
