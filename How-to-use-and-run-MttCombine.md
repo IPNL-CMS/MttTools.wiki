@@ -197,10 +197,23 @@ Then you can lanch the observed limit computation:
 observed_limits> parallel -u -a launchObservedLimits.list -j 8
 ```
 
+Get the limits value:
+```bash
+observed_limits> root -l higgsCombineObserved.MarkovChainMC.mH500.980451588.root
+```
+Directory: limit ; plot: limit (cf. mean of the plot)
+
 ### Step 3.2 - compute expected limits
 
 ```bash
 observed_limits> cd ../expected_limits
 expected_limits> ./createCrab.sh
 expected_limits> for i in *.cfg; do crab -create -cfg $i; crab -submit 1-500 -c ${i%.cfg}; crab -submit 501-800 -c ${i%.cfg}; done
+```
+
+Then get the root files and extract the limits:
+```bash
+expected_limits> for i in *.cfg; do crab -status -c ${i%.cfg}; crab -get -c ${i%.cfg}; done
+expected_limits> ./extractToys.sh
+expected_limits> root -l crab_zprime_500/res/outputToy/toys_result_500.root extractExpectedLimits.cc
 ```
