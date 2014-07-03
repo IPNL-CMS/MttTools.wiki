@@ -20,6 +20,10 @@ If needed (for all resonance masses):
 ```bash
 workspaces> mv Zprime_1500_workspace.root zprime_1500_workspace.root
 ```
+Or, in once:
+```bash
+workspaces> rename 'Zprime' 'zprime' *.root
+````
 
 ```bash
 workspaces> cd ..
