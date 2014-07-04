@@ -222,13 +222,37 @@ expected_limits> ./extractToys.sh
 expected_limits> root -l crab_zprime_500/res/outputToy/toys_result_500.root extractExpectedLimits.cc
 ```
 
-Once you have retrieved the crab output files, extract toys and the expected limits:
+Once you have retrieved the crab output files, extract toys:
 ```bash
 expected_limits> ./extractToys.sh
+```
+You can check the expected limits thus obtained using thiese commands:
+```bash
 expected_limits> root -l crab_zprime_500/res/outputToy/toys_result_500.root extractExpectedLimits.cc
 expected_limits> root -l crab_zprime_750/res/outputToy/toys_result_750.root extractExpectedLimits.cc
 expected_limits> root -l crab_zprime_1000/res/outputToy/toys_result_1000.root extractExpectedLimits.cc
 expected_limits> root -l crab_zprime_1250/res/outputToy/toys_result_1250.root extractExpectedLimits.cc
 expected_limits> root -l crab_zprime_1500/res/outputToy/toys_result_1500.root extractExpectedLimits.cc
 expected_limits> root -l crab_zprime_2000/res/outputToy/toys_result_2000.root extractExpectedLimits.cc
+```
+
+
+Finally, compare the observed and expected limits:
+```bash
+expected_limits> cd ../
+MttCombine> ./extractLimits.sh
+```
+Copy the output of this last command in `drawLimitCurve.cc` and `drawLimitCurve_log.cc` at the corresponding place. This output is for example:
+```
+double observed[] = {2.12321, 0.704261, 0.764121, 0.623858, 0.40668, 0.383141};
+double expected[] = {2.06711, 0.751903, 0.719984, 0.670911, 0.286446, 0.506472};
+double error_high_95[] = {1.61977, 0.568735, 0.546388, 0.391973, 0.178523, 0.289403};
+double error_low_95[] = {1.02231, 0.366673, 0.357339, 0.520242, 0.256516, 0.441888};
+double error_high_68[] = {0.805325, 0.26078, 0.223792, 0.186886, 0.1023, 0.133997};
+double error_low_68[] = {0.621863, 0.216123, 0.188676, 0.183126, 0.0970962, 0.116243};
+```
+Then:
+```bash
+MttCombine> root -l drawLimitCurve.cc
+MttCombine> root -l drawLimitCurve_log.cc
 ```
