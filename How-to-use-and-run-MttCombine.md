@@ -222,7 +222,13 @@ expected_limits> ./extractToys.sh
 expected_limits> root -l crab_zprime_500/res/outputToy/toys_result_500.root extractExpectedLimits.cc
 ```
 
-Once you have retrieved the crab output files, extract toys:
+Once you have retrieved the crab output files, extract toys and the expected limits:
 ```bash
 expected_limits> ./extractToys.sh
+expected_limits> root -l crab_zprime_500/res/outputToy/toys_result_500.root extractExpectedLimits.cc
+expected_limits> root -l crab_zprime_750/res/outputToy/toys_result_750.root extractExpectedLimits.cc
+expected_limits> root -l crab_zprime_1000/res/outputToy/toys_result_1000.root extractExpectedLimits.cc
+expected_limits> root -l crab_zprime_1250/res/outputToy/toys_result_1250.root extractExpectedLimits.cc
+expected_limits> root -l crab_zprime_1500/res/outputToy/toys_result_1500.root extractExpectedLimits.cc
+expected_limits> root -l crab_zprime_2000/res/outputToy/toys_result_2000.root extractExpectedLimits.cc
 ```
