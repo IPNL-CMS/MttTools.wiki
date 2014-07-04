@@ -263,13 +263,13 @@ Note also that the first command gives you in output the LaTeX text to create a 
 \hline
 $m_{t\bar{t}}$ & 500 GeV & 750 GeV & 1000 GeV & 1250 GeV & 1500 GeV & 2000 GeV\\
 \hline\hline
-Observed limit (pb) & 2.76 & 0.477 & 0.816 & 0.364 & 0.185 & 0.677\\
+Observed limit (pb) & 2.12 & 0.704 & 0.764 & 0.624 & 0.407 & 0.383\\
 \hline
-Expected limit (pb) & 2.41 & 0.615 & 0.565 & 0.554 & 0.219 & 0.249\\
+Expected limit (pb) & 2.07 & 0.752 & 0.72 & 0.671 & 0.286 & 0.506\\
 \hline
-Exclusion band (68\%) & {\small +1 / -0.704} & {\small +0.234 / -0.182} & {\small +0.199 / -0.164} & {\small +0.185 / -0.166} & {\small +0.0565 / -0.058} & {\small +0.0907 / -0.0712}\\
+Exclusion band (68\%) & {\small +0.805 / -0.622} & {\small +0.261 / -0.216} & {\small +0.224 / -0.189} & {\small +0.187 / -0.183} & {\small +0.102 / -0.0971} & {\small +0.134 / -0.116}\\
 \hline
-Exclusion band (95\%) & {\small +1.95 / -1.21} & {\small +0.531 / -0.305} & {\small +0.423 / -0.283} & {\small +0.421 / -0.316} & {\small +0.114 / -0.104} & {\small +0.239 / -0.122}\\
+Exclusion band (95\%) & {\small +1.62 / -1.02} & {\small +0.569 / -0.367} & {\small +0.546 / -0.357} & {\small +0.392 / -0.52} & {\small +0.179 / -0.257} & {\small +0.289 / -0.442}\\
 \hline
 \end{tabular}
 ```
