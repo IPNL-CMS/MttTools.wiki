@@ -256,3 +256,20 @@ Then:
 MttCombine> root -l drawLimitCurve.cc
 MttCombine> root -l drawLimitCurve_log.cc
 ```
+
+Note also that the first command gives you in output the LaTeX text to create a table with the results for the obtained limits:
+```
+\begin{tabular}{|l|c||c||c||c||c||c|}
+\hline
+$m_{t\bar{t}}$ & 500 GeV & 750 GeV & 1000 GeV & 1250 GeV & 1500 GeV & 2000 GeV\\
+\hline\hline
+Observed limit (pb) & 2.76 & 0.477 & 0.816 & 0.364 & 0.185 & 0.677\\
+\hline
+Expected limit (pb) & 2.41 & 0.615 & 0.565 & 0.554 & 0.219 & 0.249\\
+\hline
+Exclusion band (68\%) & {\small +1 / -0.704} & {\small +0.234 / -0.182} & {\small +0.199 / -0.164} & {\small +0.185 / -0.166} & {\small +0.0565 / -0.058} & {\small +0.0907 / -0.0712}\\
+\hline
+Exclusion band (95\%) & {\small +1.95 / -1.21} & {\small +0.531 / -0.305} & {\small +0.423 / -0.283} & {\small +0.421 / -0.316} & {\small +0.114 / -0.104} & {\small +0.239 / -0.122}\\
+\hline
+\end{tabular}
+```
