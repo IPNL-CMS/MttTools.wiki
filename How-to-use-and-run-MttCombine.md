@@ -221,3 +221,8 @@ expected_limits> for i in *.cfg; do crab -status -c ${i%.cfg}; crab -get -c ${i%
 expected_limits> ./extractToys.sh
 expected_limits> root -l crab_zprime_500/res/outputToy/toys_result_500.root extractExpectedLimits.cc
 ```
+
+Once you have retrieved the crab output files, extract toys:
+```bash
+expected_limits> ./extractToys.sh
+```
