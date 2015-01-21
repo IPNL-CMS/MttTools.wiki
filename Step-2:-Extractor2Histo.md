@@ -163,7 +163,7 @@ Extractor2Histo> ./extractMCSystematicsFromSkim.py
 
 ## Compute systematics errors
 
-# Special treatment for PDF systematics
+### Special treatment for PDF systematics
 
 Systematics due to Parton Distribution Functions are computed following this [recipe](https://twiki.cern.ch/twiki/bin/viewauth/CMS/TopSystematics#PDF_uncertainties). More informations can be found here:
 * [PDF4LHC practical guide](https://www.hep.ucl.ac.uk/pdf4lhc/PDF4LHC_practical_guide.pdf)
@@ -202,7 +202,7 @@ Extractor2Histo> ./combineAlphasPdfSystematics.py
 ```
 
 
-# Compute total systematics errors for errors bands in plotIt
+### Compute total systematics errors for errors bands in plotIt
 
 ```bash
 Extractor2Histo> ./createSystHistograms -i systematicSamples.yml
