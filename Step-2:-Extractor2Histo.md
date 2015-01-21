@@ -160,3 +160,38 @@ Extractor2Histo> ./extractDataFromSkim.py
 Extractor2Histo> ./extractMCFromSkim.py
 Extractor2Histo> ./extractMCSystematicsFromSkim.py
 ```
+
+## Compute systematics errors
+
+# Special treatment for PDF systematics
+
+Systematics due to Parton Distribution Functions are computed following this [recipe](https://twiki.cern.ch/twiki/bin/viewauth/CMS/TopSystematics#PDF_uncertainties). More informations can be found here:
+* [PDF4LHC practical guide](https://www.hep.ucl.ac.uk/pdf4lhc/PDF4LHC_practical_guide.pdf)
+* [Parton Distribution Uncertainty Determination within CMSSW](http://cms.cern.ch/iCMS/jsp/openfile.jsp?tp=draft&files=AN2009_048_v1.pdf)
+
+To summarize, a set of PDFs contain the nominal PDF plus error PDFs called eigenvectors. You also have to take into account the variation of the strong coupling alpha_s(Mz).
+
+Signal samples we are using in HTT analysis are generated with CT10 LO set of PDF whereas TT_powheg samples use CT10 NNLO: don't forget to change preSkim.cpp to use the correct set of PDFs for ones or the others samples.
+
+All the uncertainties, due to the PDFs and to αs, are evaluated at 68% C.L. Because CT10 PDF fits are using the standard CTEQ PDF evolution, a factor 1.64485 is applied for PDF uncertainty using CTEQ and 5/6 for alpha_s uncertainty with CTEQ to obtain the corresponding 68% C.L. It has been chosen to consider ∆αs = 0.0012 as the 68% C.L. variation of the strong coupling constant: the nominal alpha_s(Mz) is 0.118, so we use parameter 0.117 and 0.119 for up and down alpha_s systematics.
+
+* PDF uncertainty:
+
+for each member of the PDFs set corresponding to the error PDFs (member 0 corresponds to nominal vaue), we compute an additionnal weight to apply to the event weight, thanks to the formula discribe in [the reweighting method](http://cms.cern.ch/iCMS/jsp/openfile.jsp?tp=draft&files=AN2009_048_v1.pdf). Note that the positive variations along the eigenvector correspond to the even member numbers, and the negative ones to the odd member number.Then you compute the up and down variations du to PDF uncertainty in each mtt bin, using the formula describe in [paragraph 2.1](https://www.hep.ucl.ac.uk/pdf4lhc/PDF4LHC_practical_guide.pdf), without forgetting the normalization factor.
+
+See script `computePdfSystematics.py`.
+
+* Alphas uncertainty:
+Using the same reweighting method, you compute the variation between the nominal mtt value and the mtt value obtain with the new PDF up (down) weight correponding to alpha_s(Mz) = 0.119 (0.117).
+
+
+* Combine
+
+
+
+
+```bash
+Extractor2Histo> ./computePdfSystematics.py
+Extractor2Histo> ./computeAlphasSystematics.py
+Extractor2Histo> ./combineAlphasPdfSystematics.py
+```
