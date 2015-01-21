@@ -184,14 +184,26 @@ See script `computePdfSystematics.py`.
 * Alphas uncertainty:
 Using the same reweighting method, you compute the variation between the nominal mtt value and the mtt value obtain with the new PDF up (down) weight correponding to alpha_s(Mz) = 0.119 (0.117).
 
-
-* Combine
-
+See script `computeAlphasSystematics.py`.
 
 
+* Combine PDF and alpha_s systematics
+
+To do this, you just have to sum in quadrature the different variations you have just computed.
+
+See script `combineAlphasPdfSystematics.py`.
+
+Finally, just execute these few commands:
 
 ```bash
 Extractor2Histo> ./computePdfSystematics.py
 Extractor2Histo> ./computeAlphasSystematics.py
 Extractor2Histo> ./combineAlphasPdfSystematics.py
+```
+
+
+# Compute total systematics errors for errors bands in plotIt
+
+```bash
+Extractor2Histo> ./createSystHistograms -i systematicSamples.yml
 ```
